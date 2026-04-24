@@ -1,0 +1,65 @@
+{
+  "name": "@aithos/extension-kit",
+  "version": "0.1.0-alpha.0",
+  "description": "Chrome MV3 extension helpers for Aithos apps — IndexedDB keystore, chrome.identity OAuth wrapper, typed service-worker ↔ side-panel ↔ content-script messaging.",
+  "keywords": [
+    "aithos",
+    "chrome-extension",
+    "manifest-v3",
+    "indexeddb",
+    "keystore",
+    "oauth",
+    "chrome-identity"
+  ],
+  "license": "BUSL-1.1",
+  "author": "Aithos",
+  "homepage": "https://aithos.be",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Math1987/extension-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Math1987/extension-kit/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "build:test": "tsc -p tsconfig.test.json",
+    "check-types": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "npm run clean && npm run build && npm run build:test && cd dist && node --test",
+    "test:watch": "cd dist && node --test --watch",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@aithos/protocol-client": "^0.1.0-alpha.2"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "@types/node": "^24.12.2",
+    "fake-indexeddb": "^6.0.0",
+    "typescript": "^5.9.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "alpha"
+  }
+}
