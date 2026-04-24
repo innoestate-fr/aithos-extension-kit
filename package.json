@@ -16,10 +16,10 @@
   "homepage": "https://aithos.be",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Math1987/extension-kit.git"
+    "url": "git+https://github.com/innoestate-fr/aithos-extension-kit.git"
   },
   "bugs": {
-    "url": "https://github.com/Math1987/extension-kit/issues"
+    "url": "https://github.com/innoestate-fr/aithos-extension-kit/issues"
   },
   "type": "module",
   "exports": {
